@@ -2,246 +2,272 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과일궁합 비밀문</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:20px 12px;
+ background:linear-gradient(135deg,#fff2e5,#ffe3e8);
+ font-family:Arial,sans-serif;
+ color:#603c32;
+ text-align:center;
 }
 
-body {
-  margin: 0;
-  padding: 20px 12px;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #603c32;
-  background: linear-gradient(135deg,#fff4e7,#ffe3e8);
+.container{
+ max-width:520px;
+ margin:auto;
+ padding:24px 18px;
+ background:white;
+ border-radius:25px;
+ box-shadow:0 8px 30px #b58b6b33;
 }
 
-.container {
-  max-width: 520px;
-  margin: auto;
-  padding: 25px 18px;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 8px 30px #b58b6b33;
+h1{color:#a64b35;font-size:27px}
+.subtitle{line-height:1.8;color:#92766b}
+
+.group{text-align:left;margin:23px 0}
+
+label{display:block;font-weight:bold;margin-bottom:9px}
+
+select{
+ width:100%;
+ padding:15px;
+ border:1px solid #e6cfc1;
+ border-radius:12px;
+ background:#fffaf5;
+ font-size:17px;
 }
 
-h1 {
-  color: #a64b35;
-  font-size: 27px;
+button{
+ border:0;
+ border-radius:14px;
+ padding:15px 20px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.subtitle {
-  line-height: 1.7;
-  color: #92766b;
+#start{
+ width:100%;
+ margin-top:15px;
+ color:white;
+ background:linear-gradient(120deg,#bd654e,#e18a74);
 }
 
-.group {
-  margin: 24px 0;
-  text-align: left;
+#status{
+ min-height:30px;
+ margin:18px 0;
+ color:#b45c48;
+ font-weight:bold;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 10px;
+[hidden]{display:none!important}
+
+/* 손잡기 */
+
+.people{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:25px;
+ margin:30px auto;
+ height:95px;
 }
 
-select {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #e6cfc1;
-  border-radius: 12px;
-  font-size: 17px;
-  background: #fffaf5;
+.person{
+ font-size:55px;
+ transition:transform 1.3s ease;
 }
 
-button {
-  border: 0;
-  border-radius: 14px;
-  padding: 15px 20px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
+.handshake{
+ font-size:38px;
+ opacity:0;
+ transform:scale(.3);
+ transition:all .6s ease;
 }
 
-#enter {
-  width: 100%;
-  margin-top: 18px;
-  color: white;
-  background: linear-gradient(120deg,#bd654e,#e18a74);
+.walking .male-person{
+ transform:translateX(22px);
 }
 
-button:disabled {
-  opacity: .6;
+.walking .female-person{
+ transform:translateX(-22px);
 }
 
-#status {
-  min-height: 30px;
-  margin-top: 15px;
-  color: #b45c48;
-  font-weight: bold;
-}
-
-[hidden] {
-  display: none !important;
+.walking .handshake{
+ opacity:1;
+ transform:scale(1.2);
 }
 
 /* 비밀문 */
 
-#doorStage {
-  margin: 28px auto;
-  animation: appear 1s ease;
+.door-frame{
+ position:relative;
+ width:100%;
+ max-width:370px;
+ height:300px;
+ margin:20px auto;
+ overflow:hidden;
+ perspective:1000px;
+ border:9px solid #865334;
+ border-radius:12px;
+ background:#ffe4aa;
 }
 
-.door-frame {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  height: 260px;
-  margin: 20px auto;
-  perspective: 1000px;
-  overflow: hidden;
-  border: 9px solid #98613e;
-  border-radius: 12px;
-  background: #ffe5b5;
+.door-light{
+ position:absolute;
+ inset:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle,#fff,#ffe6a5,#eeb96e);
 }
 
-.door-light {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle,#fff,#ffe2a3,#f3bb72);
+.door-panel{
+ position:absolute;
+ top:0;
+ width:50%;
+ height:100%;
+ z-index:3;
+ background:linear-gradient(90deg,#70412c,#c68c57);
+ border:3px solid #70442d;
+ transition:transform 1.8s cubic-bezier(.2,.7,.2,1);
 }
 
-/* 문 안쪽 과일 */
-
-.inside-content {
-  width: 100%;
-  padding: 10px;
-  opacity: 0;
-  transform: scale(.8);
-  transition: all 1s ease 1.2s;
-  z-index: 1;
+.door-panel:after{
+ content:"";
+ position:absolute;
+ inset:15px 9px;
+ border:3px solid #e8c28d;
+ border-radius:8px;
 }
 
-.opening .inside-content {
-  opacity: 1;
-  transform: scale(1);
+.door-left{
+ left:0;
+ transform-origin:left center;
 }
 
-.pair {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 12px auto;
+.door-right{
+ right:0;
+ transform-origin:right center;
 }
 
-.fruit-card {
-  min-width: 90px;
-  padding: 12px 8px;
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 3px 12px #00000018;
+.door-open .door-left{
+ transform:rotateY(-115deg);
 }
 
-.fruit-icon {
-  font-size: 48px;
+.door-open .door-right{
+ transform:rotateY(115deg);
 }
 
-.fruit-name {
-  margin-top: 7px;
-  font-weight: bold;
-  font-size: 16px;
+/* 문 안쪽 결과 */
+
+.inside-card{
+ width:95%;
+ padding:12px 5px;
+ background:#ffffffed;
+ border-radius:17px;
+ opacity:0;
+ transform:scale(.7);
+ transition:all 1s ease;
 }
 
-.heart {
-  color: #e36a75;
-  font-size: 27px;
+.revealed .inside-card{
+ opacity:1;
+ transform:scale(1);
 }
 
-/* 양쪽 문 */
-
-.door-panel {
-  position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  z-index: 2;
-  background: linear-gradient(90deg,#814b32,#c78c59);
-  border: 3px solid #70442d;
-  transition: transform 1.8s cubic-bezier(.2,.7,.2,1);
+.pair{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
 }
 
-.door-panel::after {
-  content: "";
-  position: absolute;
-  inset: 18px 10px;
-  border: 3px solid #e6bd86;
-  border-radius: 8px;
+.fruit-card{
+ min-width:90px;
+ padding:12px 7px;
+ background:white;
+ border-radius:15px;
 }
 
-.door-left {
-  left: 0;
-  transform-origin: left center;
+.fruit-icon{font-size:43px}
+.fruit-name{font-weight:bold;margin-top:5px}
+
+.heart{font-size:27px;color:#e36a75}
+
+.result{
+ margin-top:25px;
+ padding:20px 12px;
+ border-radius:20px;
+ background:#fff4ed;
+ animation:appear 1s ease;
 }
 
-.door-right {
-  right: 0;
-  transform-origin: right center;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-/* 문 열림 */
-
-.opening .door-left {
-  transform: rotateY(-115deg);
+.score{
+ font-size:38px;
+ color:#c45d52;
+ font-weight:bold;
+ margin:15px;
 }
 
-.opening .door-right {
-  transform: rotateY(115deg);
+.score-row{
+ text-align:left;
+ margin:15px 0;
 }
 
-#reset {
-  margin-top: 20px;
-  color: #684738;
-  background: #ead8ca;
+.bar{
+ height:10px;
+ background:#f0dfd8;
+ border-radius:10px;
+ overflow:hidden;
 }
 
-.notice {
-  margin-top: 25px;
-  font-size: 12px;
-  color: #927d72;
+.bar span{
+ display:block;
+ height:100%;
+ background:linear-gradient(90deg,#e9a27e,#d65e73);
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.action{
+ width:100%;
+ margin-top:12px;
 }
 
-@media(max-width:380px) {
-  .door-frame {
-    height: 225px;
-  }
+#payment{
+ color:white;
+ background:#bd654e;
+}
 
-  .fruit-icon {
-    font-size: 40px;
-  }
+#share{
+ color:#684738;
+ background:#ead8ca;
+}
 
-  .fruit-card {
-    min-width: 78px;
-  }
+#reset{
+ color:#684738;
+ background:#ead8ca;
+}
+
+.notice{
+ margin-top:25px;
+ font-size:12px;
+ color:#927d72;
+}
+
+@media(max-width:380px){
+ .person{font-size:45px}
+ .door-frame{height:270px}
+ .fruit-icon{font-size:36px}
 }
 </style>
 </head>
@@ -253,8 +279,8 @@ button:disabled {
 <h1>🍎 과일궁합 비밀문 🍑</h1>
 
 <p class="subtitle">
-두 사람이 각자의 과일을 선택하고<br>
-손을 잡고 비밀문으로 들어가세요.
+두 사람이 각자의 과일을 선택하세요.<br>
+손을 잡고 특별한 비밀문으로 들어갑니다.
 </p>
 
 <div class="group">
@@ -272,36 +298,42 @@ button:disabled {
 </div>
 
 <div class="group">
-<label for="relation">💕 우리의 관계</label>
+<label for="relation">💕 두 사람의 관계</label>
 <select id="relation">
 <option value="">관계를 선택하세요</option>
-<option value="연인">연인</option>
-<option value="부부">부부</option>
-<option value="친구">친구</option>
-<option value="가족">가족</option>
-<option value="기타">기타</option>
+<option>연인</option>
+<option>부부</option>
+<option>친구</option>
+<option>가족</option>
+<option>기타</option>
 </select>
 </div>
 
-<button id="enter" type="button">
-🤝 손잡고 비밀문 들어가기
-</button>
+<button id="start">🤝 손잡고 비밀문 들어가기</button>
 
-<div id="status" role="status" aria-live="polite"></div>
+<div id="status" role="status" aria-live="polite">
+두 사람의 과일을 선택해 주세요.
+</div>
 
-<!-- 비밀문 화면 -->
+<!-- 손잡기와 비밀문 -->
 
-<section id="doorStage" hidden>
+<section id="journey" hidden>
 
-<h2>🤝 두 사람이 손을 잡았습니다</h2>
+<h2>💕 두 사람이 만났습니다</h2>
 
-<p>✨ 비밀문이 열립니다 ✨</p>
+<div class="people" id="people">
+<div class="person male-person">👨🏻</div>
+<div class="handshake">🤝</div>
+<div class="person female-person">👩🏻</div>
+</div>
 
-<div class="door-frame">
+<h3>✨ 사랑의 비밀문이 열립니다 ✨</h3>
+
+<div class="door-frame" id="door">
 
 <div class="door-light">
 
-<div class="inside-content">
+<div class="inside-card" id="insideCard">
 
 <h3>💕 두 사람의 과일 만남</h3>
 
@@ -321,9 +353,7 @@ button:disabled {
 
 </div>
 
-<h3 id="relationResult"></h3>
-
-<p>✨ 두 사람만의 비밀 공간 ✨</p>
+<p id="doorRelation"></p>
 
 </div>
 
@@ -334,9 +364,61 @@ button:disabled {
 
 </div>
 
-<h2>💕 비밀문 입장 완료!</h2>
+<h2>✨ 비밀문 입장 완료! ✨</h2>
 
-<button id="reset" type="button">
+</section>
+
+<!-- 궁합 결과 -->
+
+<section id="result" class="result" hidden>
+
+<h2>💕 두 사람의 과일궁합</h2>
+
+<h3 id="pairTitle"></h3>
+
+<div class="score" id="totalScore"></div>
+
+<p id="resultText"></p>
+
+<div class="score-row">
+대화 궁합
+<div class="bar"><span id="talkBar"></span></div>
+</div>
+
+<div class="score-row">
+배려 궁합
+<div class="bar"><span id="careBar"></span></div>
+</div>
+
+<div class="score-row">
+함께하는 즐거움
+<div class="bar"><span id="funBar"></span></div>
+</div>
+
+<p id="relationText"></p>
+
+<hr>
+
+<h3>💌 두 사람만의 특별한 이야기</h3>
+
+<p id="specialText"></p>
+
+<h3>🔐 상세 궁합 분석</h3>
+
+<p>
+두 사람의 성향과 관계에 대한<br>
+더 자세한 이야기를 만나보세요.
+</p>
+
+<button class="action" id="payment">
+💳 상세 궁합 분석 보기
+</button>
+
+<button class="action" id="share">
+💕 결과 공유하기
+</button>
+
+<button class="action" id="reset">
 다시 과일 선택하기
 </button>
 
@@ -350,9 +432,9 @@ button:disabled {
 
 <script>
 
-/* 13가지 과일 */
+/* 과일 13종 */
 
-const fruits = [
+const fruits=[
 ["사과","🍎"],
 ["바나나","🍌"],
 ["딸기","🍓"],
@@ -368,170 +450,232 @@ const fruits = [
 ["블루베리","🫐"]
 ];
 
-/* 선택 메뉴 생성 */
+/* 선택 메뉴 */
 
-const male = document.getElementById("male");
-const female = document.getElementById("female");
+const male=document.getElementById("male");
+const female=document.getElementById("female");
 
-fruits.forEach(fruit => {
-
-  [male,female].forEach(select => {
-
-    const option = document.createElement("option");
-
-    option.value = fruit[0];
-    option.textContent = fruit[0];
-
-    select.appendChild(option);
-
-  });
-
+fruits.forEach(f=>{
+ [male,female].forEach(s=>{
+  const o=document.createElement("option");
+  o.value=f[0];
+  o.textContent=f[0];
+  s.appendChild(o);
+ });
 });
 
 /* 화면 요소 */
 
-const enter = document.getElementById("enter");
-const stage = document.getElementById("doorStage");
-const status = document.getElementById("status");
-const relation = document.getElementById("relation");
+const start=document.getElementById("start");
+const journey=document.getElementById("journey");
+const people=document.getElementById("people");
+const door=document.getElementById("door");
+const result=document.getElementById("result");
+const status=document.getElementById("status");
 
-let busy = false;
+let busy=false;
+let currentResult="";
+
+/* 궁합 결과 생성 */
+
+function makeResult(a,b,relation){
+
+ const ai=fruits.findIndex(x=>x[0]===a);
+ const bi=fruits.findIndex(x=>x[0]===b);
+
+ const ri=["연인","부부","친구","가족","기타"]
+ .indexOf(relation);
+
+ const score=72+((ai*11+bi*7+Math.abs(ai-bi)*3+ri*5)%27);
+
+ const talk=70+((ai*5+bi*3+ri*4)%29);
+ const care=70+((ai*3+bi*7+ri*2)%29);
+ const fun=70+((ai*9+bi*4+ri*3)%29);
+
+ let message;
+
+ if(score>=90){
+  message="서로에게 좋은 에너지를 전하는 특별한 조합입니다. 함께할수록 즐거운 추억이 쌓일 수 있어요.";
+ }else if(score>=80){
+  message="서로의 장점을 발견하고 맞춰가면 더욱 좋은 관계를 만들어갈 수 있는 조합입니다.";
+ }else{
+  message="서로 다른 매력을 가진 조합입니다. 작은 배려와 대화가 두 사람의 관계를 더욱 특별하게 만들어 줍니다.";
+ }
+
+ document.getElementById("pairTitle").textContent=
+ a+" ♥ "+b;
+
+ document.getElementById("totalScore").textContent=
+ score+"점";
+
+ document.getElementById("resultText").textContent=
+ message;
+
+ document.getElementById("talkBar").style.width=talk+"%";
+ document.getElementById("careBar").style.width=care+"%";
+ document.getElementById("funBar").style.width=fun+"%";
+
+ document.getElementById("relationText").textContent=
+ "두 사람의 관계: "+relation;
+
+ document.getElementById("specialText").textContent=
+ a+"의 매력과 "+b+"의 매력이 만나 서로의 다름을 이해하고 함께하는 즐거움을 만들어가는 관계입니다.";
+
+ currentResult=
+ "과일궁합: "+a+" ♥ "+b+
+ "\n관계: "+relation+
+ "\n궁합 점수: "+score+"점";
+}
 
 /* 비밀문 입장 */
 
-enter.addEventListener("click", function() {
+start.addEventListener("click",()=>{
 
-  if (busy) return;
+ if(busy)return;
 
-  const maleValue = male.value;
-  const femaleValue = female.value;
-  const relationValue = relation.value;
+ const a=male.value;
+ const b=female.value;
+ const r=document.getElementById("relation").value;
 
-  /* 필수 항목 검사 */
+ if(!a){
+  alert("남성의 과일을 선택해 주세요.");
+  male.focus();
+  return;
+ }
 
-  if (!maleValue) {
-    alert("남성의 과일을 선택해 주세요.");
-    male.focus();
-    return;
-  }
+ if(!b){
+  alert("여성의 과일을 선택해 주세요.");
+  female.focus();
+  return;
+ }
 
-  if (!femaleValue) {
-    alert("여성의 과일을 선택해 주세요.");
-    female.focus();
-    return;
-  }
+ if(!r){
+  alert("두 사람의 관계를 선택해 주세요.");
+  document.getElementById("relation").focus();
+  return;
+ }
 
-  if (!relationValue) {
-    alert("두 사람의 관계를 선택해 주세요.");
-    relation.focus();
-    return;
-  }
+ busy=true;
+ start.disabled=true;
 
-  /* 선택한 과일 정확히 찾기 */
+ const fa=fruits.find(x=>x[0]===a);
+ const fb=fruits.find(x=>x[0]===b);
 
-  const maleFruit = fruits.find(
-    fruit => fruit[0] === maleValue
-  );
+ document.getElementById("maleIcon").textContent=fa[1];
+ document.getElementById("maleName").textContent=fa[0];
 
-  const femaleFruit = fruits.find(
-    fruit => fruit[0] === femaleValue
-  );
+ document.getElementById("femaleIcon").textContent=fb[1];
+ document.getElementById("femaleName").textContent=fb[0];
 
-  if (!maleFruit || !femaleFruit) {
-    alert("과일 선택을 다시 확인해 주세요.");
-    return;
-  }
+ document.getElementById("doorRelation").textContent=
+ "우리의 관계: "+r;
 
-  /* 남성 과일 표시 */
+ makeResult(a,b,r);
 
-  document.getElementById("maleIcon").textContent =
-    maleFruit[1];
+ result.hidden=true;
+ journey.hidden=false;
 
-  document.getElementById("maleName").textContent =
-    maleFruit[0];
+ people.classList.remove("walking");
+ door.classList.remove("door-open","revealed");
 
-  /* 여성 과일 표시 */
+ void journey.offsetWidth;
 
-  document.getElementById("femaleIcon").textContent =
-    femaleFruit[1];
+ status.textContent="💕 두 사람이 서로에게 다가갑니다.";
 
-  document.getElementById("femaleName").textContent =
-    femaleFruit[0];
+ requestAnimationFrame(()=>{
+  people.classList.add("walking");
+ });
 
-  /* 관계 표시 */
+ /* 손잡기 후 문 열기 */
 
-  document.getElementById("relationResult").textContent =
-    "우리의 관계: " + relationValue;
+ setTimeout(()=>{
+  status.textContent="🤝 두 사람이 손을 잡았습니다!";
+  door.classList.add("door-open");
+ },1400);
 
-  /* 비밀문 시작 */
+ /* 문 안쪽 과일 등장 */
 
-  busy = true;
-  enter.disabled = true;
+ setTimeout(()=>{
+  door.classList.add("revealed");
+  status.textContent="✨ 비밀문이 열렸습니다!";
+ },2900);
 
-  status.textContent =
-    "💕 두 사람이 손을 잡았습니다.";
+ /* 궁합 결과 표시 */
 
-  stage.hidden = false;
+ setTimeout(()=>{
+  result.hidden=false;
+  busy=false;
+  start.disabled=false;
+  status.textContent="💕 두 사람의 만남이 완성되었습니다!";
 
-  stage.classList.remove("opening");
+  result.scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
 
-  /* 애니메이션 초기화 */
-
-  void stage.offsetWidth;
-
-  /* 양쪽 문 열기 */
-
-  stage.classList.add("opening");
-
-  status.textContent =
-    "✨ 비밀문이 열리고 있습니다!";
-
-  /* 문을 열린 상태로 유지 */
-
-  setTimeout(function() {
-
-    status.textContent =
-      "💕 비밀문 입장 완료!";
-
-    busy = false;
-    enter.disabled = false;
-
-    stage.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
-  }, 2100);
+ },3900);
 
 });
 
-/* 다시 선택하기 */
+/* 결과 공유 */
 
-document.getElementById("reset").addEventListener(
-  "click",
-  function() {
+document.getElementById("share").addEventListener("click",async()=>{
 
-    if (busy) return;
-
-    male.value = "";
-    female.value = "";
-    relation.value = "";
-
-    stage.classList.remove("opening");
-    stage.hidden = true;
-
-    status.textContent =
-      "새로운 과일궁합을 시작하세요.";
-
-    enter.disabled = false;
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:"과일궁합 비밀문",
+    text:currentResult
+   });
+  }else{
+   await navigator.clipboard.writeText(currentResult);
+   alert("궁합 결과를 복사했습니다.");
   }
-);
+ }catch(e){
+  alert("공유 기능을 사용할 수 없습니다.");
+ }
+
+});
+
+/* 결제 연결 */
+
+document.getElementById("payment").addEventListener("click",()=>{
+
+ const WIX_PAYMENT_URL="";
+
+ if(!WIX_PAYMENT_URL){
+  alert("Wix 실제 결제 주소 연결이 필요합니다.");
+  return;
+ }
+
+ window.location.href=WIX_PAYMENT_URL;
+
+});
+
+/* 처음으로 */
+
+document.getElementById("reset").addEventListener("click",()=>{
+
+ if(busy)return;
+
+ male.value="";
+ female.value="";
+ document.getElementById("relation").value="";
+
+ journey.hidden=true;
+ result.hidden=true;
+
+ people.classList.remove("walking");
+ door.classList.remove("door-open","revealed");
+
+ status.textContent="새로운 과일궁합을 시작하세요.";
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+});
 
 </script>
 
