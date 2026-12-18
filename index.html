@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과일궁합 비밀문</title>
+<style>
+body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #fff8ed;
+  padding: 25px;
+}
+h1 { color: #a64b35; }
+select, button {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  background: #a64b35;
+  color: white;
+  border: 0;
+}
+#secret { display: none; margin-top: 30px; }
+.fruit { font-size: 65px; margin: 15px; }
+</style>
+</head>
+<body>
 
+<h1>🍎 과일궁합 비밀문 🍑</h1>
+<p>두 사람이 각자의 과일을 선택하세요.</p>
+
+<h3>남성의 과일</h3>
+<select id="male">
+<option value="">과일 선택</option>
+</select>
+
+<h3>여성의 과일</h3>
+<select id="female">
+<option value="">과일 선택</option>
+</select>
+
+<h3>우리의 관계</h3>
+<select id="relation">
+<option value="">관계를 선택하세요</option>
+<option>연인</option>
+<option>부부</option>
+<option>친구</option>
+<option>가족</option>
+<option>기타</option>
+</select>
+
+<br>
+<button onclick="enterSecret()">손잡고 비밀문 들어가기</button>
+
+<div id="secret">
+<h2>💕 두 사람의 과일 만남</h2>
+<div id="fruits"></div>
+<p id="names"></p>
+</div>
+
+<script>
+const fruits = [
+["사과","🍎"],["바나나","🍌"],["딸기","🍓"],
+["복숭아","🍑"],["포도","🍇"],["오렌지","🍊"],
+["수박","🍉"],["키위","🥝"],["파인애플","🍍"],
+["망고","🥭"],["체리","🍒"],["레몬","🍋"],
+["블루베리","🫐"]
+];
+
+["male","female"].forEach(id => {
+  const select = document.getElementById(id);
+  fruits.forEach(f => {
+    const option = document.createElement("option");
+    option.value = f[0];
+    option.textContent = f[0];
+    select.appendChild(option);
+  });
+});
+
+function enterSecret() {
+  const m = document.getElementById("male").value;
+  const f = document.getElementById("female").value;
+  const r = document.getElementById("relation").value;
+
+  if (!m || !f || !r) {
+    alert("과일 2개와 관계를 모두 선택해 주세요.");
+    return;
+  }
+
+  const a = fruits.find(x => x[0] === m);
+  const b = fruits.find(x => x[0] === f);
+
+  document.getElementById("fruits").textContent =
+    a[1] + " ❤️ " + b[1];
+
+  document.getElementById("names").textContent =
+    m + " ♥ " + f + " | " + r;
+
+  document.getElementById("secret").style.display = "block";
+}
+</script>
+
+</body>
+</html>
