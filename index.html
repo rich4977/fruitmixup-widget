@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과일궁합 비밀문</title>
 
 <style>
@@ -11,32 +11,47 @@
 body{
  margin:0;
  padding:20px 12px;
- background:linear-gradient(135deg,#fff0df,#ffe2e9);
+ background:linear-gradient(135deg,#fff0df,#f9dce7);
+ color:#583c30;
  font-family:Arial,sans-serif;
- color:#603c32;
  text-align:center;
 }
 
 .container{
- max-width:520px;
+ max-width:540px;
  margin:auto;
  padding:25px 18px;
- background:white;
- border-radius:25px;
- box-shadow:0 8px 30px #b58b6b33;
+ background:#fffdf9;
+ border-radius:26px;
+ box-shadow:0 10px 40px #8b593522;
 }
 
-h1{color:#a64b35;font-size:27px}
-.subtitle{line-height:1.8;color:#92766b}
+h1{
+ color:#a64b35;
+ font-size:28px;
+}
 
-.group{text-align:left;margin:23px 0}
-label{display:block;font-weight:bold;margin-bottom:10px}
+.subtitle{
+ color:#92766b;
+ line-height:1.8;
+}
+
+.group{
+ margin:23px 0;
+ text-align:left;
+}
+
+label{
+ display:block;
+ margin-bottom:10px;
+ font-weight:bold;
+}
 
 select{
  width:100%;
  padding:15px;
- border:1px solid #e6cfc1;
- border-radius:12px;
+ border:1px solid #e5cabb;
+ border-radius:13px;
  background:#fffaf5;
  font-size:17px;
 }
@@ -50,104 +65,199 @@ button{
  cursor:pointer;
 }
 
+button:disabled{
+ opacity:.5;
+}
+
 #start{
  width:100%;
  color:white;
- background:linear-gradient(120deg,#bd654e,#e18a74);
+ background:linear-gradient(120deg,#ae6545,#e6a06e);
+ box-shadow:0 5px 15px #ae654444;
 }
-
-button:disabled{opacity:.5}
 
 #status{
- min-height:30px;
+ min-height:35px;
  margin:18px 0;
- color:#b45c48;
+ color:#a65c43;
  font-weight:bold;
+ line-height:1.6;
 }
 
-[hidden]{display:none!important}
+[hidden]{
+ display:none!important;
+}
 
-/* 손잡기 */
+/* 남녀 캐릭터 */
 
 .people{
  display:flex;
- justify-content:center;
  align-items:center;
- gap:18px;
- height:120px;
- margin:20px auto;
+ justify-content:center;
+ position:relative;
+ max-width:370px;
+ margin:20px auto 25px;
+ height:185px;
+ overflow:visible;
 }
 
-.person{
- font-size:55px;
- transition:all 1.2s ease;
+.character{
+ width:50%;
+ transition:transform 1s ease,opacity 1s ease;
 }
 
-.hand{
- font-size:40px;
+.character svg{
+ width:100%;
+ height:165px;
+ overflow:visible;
+}
+
+.character-name{
+ font-weight:bold;
+ color:#88604c;
+}
+
+.male-character{
+ transform:translateX(0);
+}
+
+.female-character{
+ transform:translateX(0);
+}
+
+.handshake{
+ position:absolute;
+ left:50%;
+ top:65px;
+ transform:translate(-50%,20px) scale(.2);
  opacity:0;
- transform:scale(.2);
- transition:all .6s ease;
+ z-index:5;
+ font-size:40px;
+ transition:all .8s ease;
 }
 
-.holding .hand{
- opacity:1;
- transform:scale(1.2);
-}
-
-.holding .left-person{
+.holding .male-character{
  transform:translateX(15px);
 }
 
-.holding .right-person{
+.holding .female-character{
  transform:translateX(-15px);
 }
 
-/* 비밀문 */
+.holding .handshake{
+ opacity:1;
+ transform:translate(-50%,0) scale(1);
+ animation:handBeat .6s infinite alternate;
+}
+
+@keyframes handBeat{
+ to{scale:1.13}
+}
+
+/* 문 안으로 들어가기 */
+
+.entering .character{
+ opacity:0;
+ transform:translateY(-110px) scale(.2);
+}
+
+.entering .handshake{
+ opacity:0;
+}
+
+.from-inside .character{
+ animation:comeOut 1.8s ease forwards;
+}
+
+@keyframes comeOut{
+ from{
+  opacity:0;
+  transform:translateY(-100px) scale(.2);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0) scale(1);
+ }
+}
+
+/* 고급 황금 비밀문 */
 
 .door-frame{
  position:relative;
+ width:100%;
  max-width:370px;
- height:290px;
- margin:25px auto;
+ height:315px;
+ margin:28px auto;
  overflow:hidden;
- perspective:1000px;
- border:9px solid #80502f;
- border-radius:12px;
- background:#ffe5ad;
+ border:9px solid #a77b35;
+ border-radius:190px 190px 12px 12px;
+ background:#281b16;
+ box-shadow:
+ 0 0 0 4px #e6c77e,
+ 0 0 0 8px #754c25,
+ 0 12px 30px #6b432b55;
+ perspective:1100px;
 }
 
-.door-light{
+.door-glow{
  position:absolute;
  inset:0;
  display:flex;
- align-items:center;
  justify-content:center;
- background:radial-gradient(circle,#fff,#ffe7a6,#edb66e);
+ align-items:center;
+ background:
+ radial-gradient(ellipse at center,
+ #fffde3 0%,
+ #f9d889 35%,
+ #c88a39 75%,
+ #51311b 100%);
 }
 
-.door-content{
- font-size:55px;
- transition:all 1s ease;
+.door-symbol{
+ font-size:70px;
+ filter:drop-shadow(0 0 15px #fff);
+ animation:glowPulse 2s infinite alternate;
 }
 
-.door{
+@keyframes glowPulse{
+ from{transform:scale(.95);opacity:.75}
+ to{transform:scale(1.12);opacity:1}
+}
+
+.door-panel{
  position:absolute;
  top:0;
- width:50%;
  height:100%;
- z-index:3;
- background:linear-gradient(90deg,#70412c,#c68c57);
- border:3px solid #70442d;
- transition:transform 1.8s cubic-bezier(.2,.7,.2,1);
+ width:50%;
+ z-index:4;
+ background:
+ linear-gradient(90deg,
+ #422516,
+ #88552e 25%,
+ #58351e 50%,
+ #a16d39 80%,
+ #492b19);
+ border:4px solid #d6ad65;
+ transition:transform 2s cubic-bezier(.2,.7,.2,1);
 }
 
-.door:after{
+.door-panel:before{
  content:"";
  position:absolute;
- inset:16px 9px;
- border:3px solid #e8c28d;
- border-radius:8px;
+ inset:22px 12px;
+ border:3px solid #e6c57e;
+ border-radius:150px 150px 8px 8px;
+ box-shadow:inset 0 0 20px #e5bb6944;
+}
+
+.door-panel:after{
+ content:"✦";
+ position:absolute;
+ top:45%;
+ left:42%;
+ color:#f7d88b;
+ font-size:38px;
+ text-shadow:0 0 12px #ffd66d;
 }
 
 .door-left{
@@ -160,77 +270,140 @@ button:disabled{opacity:.5}
  transform-origin:right center;
 }
 
-.open .door-left{
+.door-open .door-left{
  transform:rotateY(-115deg);
 }
 
-.open .door-right{
+.door-open .door-right{
  transform:rotateY(115deg);
 }
 
-.entering .person{
- opacity:0;
- transform:scale(.1) translateY(-20px);
+.door-frame:after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:2px solid #e7c47b;
+ border-radius:180px 180px 5px 5px;
+ pointer-events:none;
+ z-index:5;
 }
 
-.entering .door-content{
- transform:scale(1.3);
-}
-
-.exiting .person{
- opacity:1;
- transform:translateX(0) scale(1);
-}
-
-.exiting .left-person{
- animation:exitLeft 1.6s forwards;
-}
-
-.exiting .right-person{
- animation:exitRight 1.6s forwards;
-}
-
-@keyframes exitLeft{
- to{transform:translateX(-100px);opacity:1}
-}
-
-@keyframes exitRight{
- to{transform:translateX(100px);opacity:1}
-}
-
-/* 결과 */
-
-.result{
- padding:22px 12px;
- margin-top:20px;
- background:#fff4ed;
- border-radius:20px;
- animation:appear 1s ease;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
+/* 과일 캐릭터 */
 
 .pair{
  display:flex;
  justify-content:center;
  align-items:center;
  gap:12px;
- margin:25px 0;
+ margin:28px 0;
 }
 
 .fruit-card{
- min-width:100px;
- padding:15px 8px;
- background:white;
- border-radius:16px;
+ width:140px;
+ min-height:155px;
+ padding:12px 5px;
+ background:#fff;
+ border-radius:20px;
+ box-shadow:0 5px 18px #00000012;
 }
 
-.fruit-icon{font-size:48px}
-.fruit-name{font-weight:bold;margin-top:8px}
-.heart{font-size:30px;color:#e36a75}
+.fruit-character{
+ position:relative;
+ width:105px;
+ height:115px;
+ margin:auto;
+ animation:fruitDance 1.3s infinite alternate ease-in-out;
+}
+
+.fruit-body{
+ position:absolute;
+ top:0;
+ left:12px;
+ font-size:70px;
+}
+
+.fruit-eye{
+ position:absolute;
+ top:34px;
+ width:7px;
+ height:9px;
+ background:#38251f;
+ border-radius:50%;
+ z-index:2;
+}
+
+.fruit-eye.one{left:43px}
+.fruit-eye.two{left:60px}
+
+.fruit-smile{
+ position:absolute;
+ top:48px;
+ left:47px;
+ width:14px;
+ height:7px;
+ border-bottom:2px solid #38251f;
+ border-radius:50%;
+ z-index:2;
+}
+
+.fruit-arm{
+ position:absolute;
+ top:65px;
+ width:22px;
+ height:5px;
+ background:#d9a17c;
+ border-radius:10px;
+}
+
+.fruit-arm.one{
+ left:0;
+ transform:rotate(35deg);
+}
+
+.fruit-arm.two{
+ right:0;
+ transform:rotate(-35deg);
+}
+
+.fruit-leg{
+ position:absolute;
+ top:83px;
+ width:5px;
+ height:15px;
+ background:#80513c;
+ border-radius:5px;
+}
+
+.fruit-leg.one{left:40px}
+.fruit-leg.two{left:62px}
+
+@keyframes fruitDance{
+ from{transform:translateY(0) rotate(-4deg)}
+ to{transform:translateY(-8px) rotate(4deg)}
+}
+
+.heart{
+ color:#e36a75;
+ font-size:32px;
+}
+
+.fruit-name{
+ font-weight:bold;
+ margin-top:5px;
+}
+
+.result{
+ margin-top:25px;
+ padding:22px 12px;
+ background:#fff4ed;
+ border-radius:20px;
+ animation:appear .8s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
 
 .action{
  width:100%;
@@ -239,23 +412,30 @@ button:disabled{opacity:.5}
 
 #payment{
  color:white;
- background:#bd654e;
+ background:linear-gradient(120deg,#a77b35,#d5aa58);
 }
 
 #exit{
  color:white;
- background:#9b7058;
+ background:#936a4e;
 }
 
 #reset{
- background:#ead8ca;
  color:#684738;
+ background:#ead8ca;
 }
 
 .notice{
  margin-top:25px;
  font-size:12px;
  color:#927d72;
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
 }
 </style>
 </head>
@@ -268,7 +448,7 @@ button:disabled{opacity:.5}
 
 <p class="subtitle">
 두 사람이 각자의 과일을 선택하세요.<br>
-손을 잡고 사랑의 비밀문으로 들어갑니다.
+손을 잡고 황금빛 비밀궁전으로 들어갑니다.
 </p>
 
 <div class="group">
@@ -299,28 +479,51 @@ button:disabled{opacity:.5}
 
 <button id="start">🤝 손잡고 비밀문 들어가기</button>
 
-<div id="status">두 사람의 만남을 준비하세요.</div>
+<div id="status" role="status" aria-live="polite">
+두 사람의 만남을 준비하세요.
+</div>
 
 <section id="journey" hidden>
 
-<h2>💕 두 사람이 만났습니다</h2>
-
-<div class="people" id="people">
-<div class="person left-person">👨🏻</div>
-<div class="hand">🤝</div>
-<div class="person right-person">👩🏻</div>
-</div>
-
-<h3 id="sceneTitle">두 사람이 손을 잡습니다.</h3>
+<h2 id="sceneTitle">💕 두 사람이 만났습니다</h2>
 
 <div class="door-frame" id="door">
-
-<div class="door-light">
-<div class="door-content" id="doorContent">✨💕✨</div>
+ <div class="door-glow">
+  <div class="door-symbol" id="doorSymbol">✦ 💎 ✦</div>
+ </div>
+ <div class="door-panel door-left"></div>
+ <div class="door-panel door-right"></div>
 </div>
 
-<div class="door door-left"></div>
-<div class="door door-right"></div>
+<div class="people" id="people">
+
+ <div class="character male-character">
+  <svg viewBox="0 0 140 165" role="img" aria-label="남성 캐릭터">
+   <circle cx="70" cy="28" r="22" fill="#f2c6a5"/>
+   <path d="M48 28 Q45 0 72 5 Q98 7 92 34 L83 18 Q65 27 48 28" fill="#493329"/>
+   <path d="M52 55 Q70 47 88 55 L99 112 L41 112Z" fill="#568dc3"/>
+   <path d="M52 105 L48 155 M88 105 L92 155" stroke="#344d70" stroke-width="11" stroke-linecap="round"/>
+   <path d="M52 72 L30 103" stroke="#f2c6a5" stroke-width="11" stroke-linecap="round"/>
+   <path d="M88 72 Q110 75 135 95" fill="none" stroke="#f2c6a5" stroke-width="11" stroke-linecap="round"/>
+   <circle cx="135" cy="95" r="6" fill="#f2c6a5"/>
+  </svg>
+  <div class="character-name">남성</div>
+ </div>
+
+ <div class="handshake">🤝</div>
+
+ <div class="character female-character">
+  <svg viewBox="0 0 140 165" role="img" aria-label="여성 캐릭터">
+   <circle cx="70" cy="28" r="22" fill="#f2c6a5"/>
+   <path d="M47 35 Q35 0 70 3 Q105 0 94 40 L91 75 L83 50 L52 48Z" fill="#573047"/>
+   <path d="M52 55 Q70 47 88 55 L99 112 L41 112Z" fill="#ed91b5"/>
+   <path d="M52 105 L48 155 M88 105 L92 155" stroke="#80516d" stroke-width="11" stroke-linecap="round"/>
+   <path d="M88 72 L110 103" stroke="#f2c6a5" stroke-width="11" stroke-linecap="round"/>
+   <path d="M52 72 Q30 75 5 95" fill="none" stroke="#f2c6a5" stroke-width="11" stroke-linecap="round"/>
+   <circle cx="5" cy="95" r="6" fill="#f2c6a5"/>
+  </svg>
+  <div class="character-name">여성</div>
+ </div>
 
 </div>
 
@@ -328,21 +531,23 @@ button:disabled{opacity:.5}
 
 <section id="result" class="result" hidden>
 
-<h2>💕 두 사람의 과일 만남</h2>
+<h2>✨ 비밀궁전에서 다시 만난 두 사람</h2>
+
+<p>💕 두 사람의 특별한 과일 만남</p>
 
 <div class="pair">
 
-<div class="fruit-card">
-<div class="fruit-icon" id="maleIcon"></div>
-<div class="fruit-name" id="maleName"></div>
-</div>
+ <div class="fruit-card">
+  <div id="maleIcon"></div>
+  <div class="fruit-name" id="maleName"></div>
+ </div>
 
-<div class="heart">❤️</div>
+ <div class="heart">❤️</div>
 
-<div class="fruit-card">
-<div class="fruit-icon" id="femaleIcon"></div>
-<div class="fruit-name" id="femaleName"></div>
-</div>
+ <div class="fruit-card">
+  <div id="femaleIcon"></div>
+  <div class="fruit-name" id="femaleName"></div>
+ </div>
 
 </div>
 
@@ -352,10 +557,8 @@ button:disabled{opacity:.5}
 
 <p id="story"></p>
 
-<p>💕 서로의 마음을 나누며 특별한 추억을 만들어 보세요.</p>
-
 <button class="action" id="payment">
-🔐 상세 궁합 이야기 및 결제하기
+🔐 상세 이야기 및 결제하기
 </button>
 
 <button class="action" id="exit">
@@ -377,35 +580,35 @@ button:disabled{opacity:.5}
 <script>
 
 const fruits=[
-["사과","🍎"],
-["바나나","🍌"],
-["딸기","🍓"],
-["복숭아","🍑"],
-["포도","🍇"],
-["오렌지","🍊"],
-["수박","🍉"],
-["키위","🥝"],
-["파인애플","🍍"],
-["망고","🥭"],
-["체리","🍒"],
-["레몬","🍋"],
-["블루베리","🫐"]
+ ["사과","🍎"],
+ ["바나나","🍌"],
+ ["딸기","🍓"],
+ ["복숭아","🍑"],
+ ["포도","🍇"],
+ ["오렌지","🍊"],
+ ["수박","🍉"],
+ ["키위","🥝"],
+ ["파인애플","🍍"],
+ ["망고","🥭"],
+ ["체리","🍒"],
+ ["레몬","🍋"],
+ ["블루베리","🫐"]
 ];
 
 const meanings={
-"사과":"따뜻하고 믿음직한 마음을 상징합니다.",
-"바나나":"밝고 유쾌한 에너지를 상징합니다.",
-"딸기":"다정하고 사랑스러운 마음을 상징합니다.",
-"복숭아":"부드럽고 섬세한 매력을 상징합니다.",
-"포도":"풍성한 정과 깊은 유대감을 상징합니다.",
-"오렌지":"활기차고 긍정적인 에너지를 상징합니다.",
-"수박":"넉넉하고 편안한 마음을 상징합니다.",
-"키위":"개성과 새로운 매력을 상징합니다.",
-"파인애플":"당당하고 특별한 매력을 상징합니다.",
-"망고":"달콤하고 열정적인 마음을 상징합니다.",
-"체리":"설렘과 특별한 인연을 상징합니다.",
-"레몬":"상큼하고 솔직한 매력을 상징합니다.",
-"블루베리":"차분하고 깊이 있는 마음을 상징합니다."
+ "사과":"따뜻하고 믿음직한 마음",
+ "바나나":"밝고 유쾌한 에너지",
+ "딸기":"다정하고 사랑스러운 마음",
+ "복숭아":"부드럽고 섬세한 매력",
+ "포도":"풍성한 정과 깊은 유대감",
+ "오렌지":"활기차고 긍정적인 에너지",
+ "수박":"넉넉하고 편안한 마음",
+ "키위":"개성과 새로운 매력",
+ "파인애플":"당당하고 특별한 매력",
+ "망고":"달콤하고 열정적인 마음",
+ "체리":"설렘과 특별한 인연",
+ "레몬":"상큼하고 솔직한 매력",
+ "블루베리":"차분하고 깊이 있는 마음"
 };
 
 const male=document.getElementById("male");
@@ -413,11 +616,11 @@ const female=document.getElementById("female");
 const relation=document.getElementById("relation");
 
 fruits.forEach(f=>{
- [male,female].forEach(s=>{
+ [male,female].forEach(select=>{
   const option=document.createElement("option");
   option.value=f[0];
   option.textContent=f[0];
-  s.appendChild(option);
+  select.appendChild(option);
  });
 });
 
@@ -430,19 +633,49 @@ const status=document.getElementById("status");
 
 let busy=false;
 
-function wait(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function makeFruitCharacter(emoji){
+ return `
+ <div class="fruit-character">
+  <span class="fruit-body">${emoji}</span>
+  <span class="fruit-eye one"></span>
+  <span class="fruit-eye two"></span>
+  <span class="fruit-smile"></span>
+  <span class="fruit-arm one"></span>
+  <span class="fruit-arm two"></span>
+  <span class="fruit-leg one"></span>
+  <span class="fruit-leg two"></span>
+ </div>`;
 }
 
-function showStory(a,b,r){
+function showResult(a,b,r){
 
- document.getElementById("story").textContent=
- a+"의 "+meanings[a]+" "+ 
- b+"의 "+meanings[b]+
- " 두 사람은 서로의 다른 매력을 발견하고 함께 특별한 관계를 만들어갑니다.";
+ const fa=fruits.find(f=>f[0]===a);
+ const fb=fruits.find(f=>f[0]===b);
+
+ document.getElementById("maleIcon").innerHTML=
+ makeFruitCharacter(fa[1]);
+
+ document.getElementById("femaleIcon").innerHTML=
+ makeFruitCharacter(fb[1]);
+
+ document.getElementById("maleName").textContent=a;
+ document.getElementById("femaleName").textContent=b;
 
  document.getElementById("relationResult").textContent=
  "우리의 관계: "+r;
+
+ document.getElementById("story").textContent=
+ a+"은(는) "+meanings[a]+"을 상징합니다. "+
+ b+"은(는) "+meanings[b]+"을 상징합니다. "+
+ "서로 다른 매력을 나누며 특별한 추억을 만들어 보세요.";
+}
+
+function resetScene(){
+ people.className="people";
+ door.className="door-frame";
+ document.getElementById("doorSymbol").textContent="✦ 💎 ✦";
 }
 
 start.addEventListener("click",async()=>{
@@ -474,65 +707,63 @@ start.addEventListener("click",async()=>{
  busy=true;
  start.disabled=true;
 
- const fa=fruits.find(x=>x[0]===a);
- const fb=fruits.find(x=>x[0]===b);
-
- document.getElementById("maleIcon").textContent=fa[1];
- document.getElementById("maleName").textContent=fa[0];
-
- document.getElementById("femaleIcon").textContent=fb[1];
- document.getElementById("femaleName").textContent=fb[0];
-
- showStory(a,b,r);
+ showResult(a,b,r);
 
  result.hidden=true;
  journey.hidden=false;
 
- people.className="people";
- door.className="door-frame";
-
- document.getElementById("doorContent").textContent="✨💕✨";
- document.getElementById("sceneTitle").textContent="두 사람이 서로에게 다가갑니다.";
-
- journey.scrollIntoView({behavior:"smooth"});
-
- await wait(500);
-
- people.classList.add("holding");
- status.textContent="🤝 두 사람이 손을 잡았습니다!";
-
- await wait(1300);
+ resetScene();
 
  document.getElementById("sceneTitle").textContent=
- "✨ 사랑의 비밀문이 열립니다!";
+ "💕 두 사람이 서로에게 다가갑니다.";
 
- door.classList.add("open");
+ journey.scrollIntoView({behavior:"smooth",block:"center"});
 
- await wait(1900);
+ await wait(900);
 
- status.textContent="💕 두 사람이 빛나는 문 안으로 들어갑니다.";
+ people.classList.add("holding");
+
+ status.textContent=
+ "🤝 두 사람이 서로의 손을 잡았습니다!";
+
+ document.getElementById("sceneTitle").textContent=
+ "두 사람의 손이 맞닿았습니다.";
+
+ await wait(1800);
+
+ door.classList.add("door-open");
+
+ status.textContent=
+ "✨ 황금빛 비밀궁전의 문이 열립니다!";
+
+ document.getElementById("sceneTitle").textContent=
+ "✨ 두 사람만의 비밀문이 열렸습니다.";
+
+ await wait(2100);
 
  people.classList.add("entering");
 
- await wait(1500);
+ status.textContent=
+ "💕 손을 잡고 비밀궁전 안으로 들어갑니다.";
 
- document.getElementById("doorContent").textContent="🍎 ❤️ 🍑";
+ document.getElementById("doorSymbol").textContent="💖";
 
- await wait(800);
+ await wait(1800);
 
  journey.hidden=true;
  result.hidden=false;
 
- status.textContent="✨ 비밀문 안에서 특별한 만남이 완성되었습니다!";
+ status.textContent=
+ "✨ 비밀궁전 입장 완료! 두 사람의 특별한 만남입니다.";
 
- result.scrollIntoView({behavior:"smooth"});
+ result.scrollIntoView({behavior:"smooth",block:"center"});
 
  busy=false;
  start.disabled=false;
 
 });
 
-/* 문 밖으로 나오는 장면 */
+/* 문 밖으로 함께 돌아오기 */
 
 document.getElementById("exit").addEventListener("click",async()=>{
 
@@ -543,34 +774,40 @@ document.getElementById("exit").addEventListener("click",async()=>{
  result.hidden=true;
  journey.hidden=false;
 
- people.className="people exiting";
- door.className="door-frame open";
+ resetScene();
 
- document.getElementById("doorContent").textContent="✨💕✨";
+ door.classList.add("door-open");
+ people.className="people from-inside holding";
+
  document.getElementById("sceneTitle").textContent=
- "💕 두 사람이 손을 잡고 문 밖으로 나옵니다.";
+ "💕 두 사람이 손을 잡고 돌아옵니다.";
 
- status.textContent="두 사람이 함께 돌아옵니다.";
+ document.getElementById("doorSymbol").textContent="✨💖✨";
 
- journey.scrollIntoView({behavior:"smooth"});
+ status.textContent=
+ "황금빛 문을 지나 두 사람이 함께 나옵니다.";
+
+ journey.scrollIntoView({behavior:"smooth",block:"center"});
+
+ await wait(2200);
+
+ door.classList.remove("door-open");
 
  await wait(1800);
 
- door.classList.remove("open");
-
- await wait(1700);
-
  journey.hidden=true;
+ result.hidden=false;
 
- status.textContent="💕 두 사람의 즐거운 여행이 끝났습니다.";
+ status.textContent=
+ "💕 두 사람이 비밀문 밖으로 함께 돌아왔습니다!";
 
- window.scrollTo({top:0,behavior:"smooth"});
+ result.scrollIntoView({behavior:"smooth",block:"center"});
 
  busy=false;
 
 });
 
-/* 다시 시작 */
+/* 처음부터 다시 */
 
 document.getElementById("reset").addEventListener("click",()=>{
 
@@ -583,16 +820,16 @@ document.getElementById("reset").addEventListener("click",()=>{
  result.hidden=true;
  journey.hidden=true;
 
- people.className="people";
- door.className="door-frame";
+ resetScene();
 
- status.textContent="새로운 과일궁합을 시작하세요.";
+ status.textContent=
+ "새로운 과일궁합을 시작하세요.";
 
  window.scrollTo({top:0,behavior:"smooth"});
 
 });
 
-/* 실제 결제 연결 주소 */
+/* 결제 서비스 연결 */
 
 const PAYMENT_URL="";
 
@@ -601,7 +838,7 @@ document.getElementById("payment").addEventListener("click",()=>{
  if(PAYMENT_URL){
   window.location.href=PAYMENT_URL;
  }else{
-  alert("실제 결제 서비스 주소가 아직 연결되지 않았습니다.");
+  alert("실제 결제 서비스 주소를 연결해야 결제가 가능합니다.");
  }
 
 });
